@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Sito privato - Galleria</title>
+  <style>
+    :root{--gap:12px;--thumb-h:160px}
+    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;line-height:1.4;margin:0;background:#0f1720;color:#f8fafc}
+    header{padding:18px 20px;border-bottom:1px solid rgba(255,255,255,0.04);display:flex;align-items:center;justify-content:space-between}
+    header h1{font-size:18px;margin:0}
+    .container{max-width:1100px;margin:26px auto;padding:0 18px}
+
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:var(--gap)}
+    .thumb{background:#0b1220;border-radius:10px;overflow:hidden;position:relative;cursor:pointer;display:flex;align-items:center;justify-content:center;height:var(--thumb-h)}
+    .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+    .thumb .label{position:absolute;left:8px;bottom:8px;padding:6px 8px;background:rgba(2,6,23,0.6);border-radius:6px;font-size:13px}
+
+    .lightbox{position:fixed;inset:0;background:rgba(2,6,23,0.9);display:none;align-items:center;justify-content:center;padding:20px;z-index:1000}
+    .lightbox.active{display:flex}
+    .lightbox-content{max-width:1200px;width:100%;max-height:90vh;overflow:auto}
+    .lightbox img{max-width:100%;max-height:90vh;display:block;margin:0 auto;border-radius:6px}
+    .close-btn{position:fixed;right:18px;top:18px;background:#111827;border-radius:8px;padding:8px 10px;border:1px solid rgba(255,255,255,0.06);cursor:pointer}
+
+    .login-overlay{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,rgba(2,6,23,0.85),rgba(2,6,23,0.95));z-index:2000}
+    .login-box{width:100%;max-width:420px;background:#071127;padding:22px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);box-shadow:0 6px 30px rgba(2,6,23,0.6)}
+    .login-box h2{margin:0 0 12px;font-size:18px}
+    .login-box input{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:#020617;color:inherit;margin-bottom:10px}
+    .login-box button{width:100%;padding:10px;border-radius:8px;border:0;background:#0ea5a5;color:#021;cursor:pointer}
+
+    footer{padding:18px;margin-top:30px;color:rgba(255,255,255,0.6);text-align:center}
+
+    @media (max-width:520px){:root{--thumb-h:120px}}
+  </style>
+</head>
+<body>
+  <div class="login-overlay" id="loginOverlay" aria-hidden="false">
+    <div class="login-box" role="dialog" aria-labelledby="loginTitle">
+      <h2 id="loginTitle">Accesso Sito Privato</h2>
+      <input id="passwordInput" type="password" placeholder="Password">
+      <button id="loginBtn">Accedi</button>
+    </div>
+  </div>
+
+  <header>
+    <h1>Sito Privato — Galleria</h1>
+  </header>
+
+  <main class="container">
+    <section class="grid" id="gallery">
+      <!-- Galleria di immagini da S1 a S22 -->
+      
+      <figure class="thumb" data-src="MeXBaby/S1.png" tabindex="0">
+        <img src="MeXBaby/S1.png" alt="S1">
+        <figcaption class="label">S1</figcaption>
+      </figure>
+      <figure class="thumb" data-src="MeXBaby/S2.png" tabindex="0">
+        <img src="MeXBaby/S2.png" alt="S2">
+        <figcaption class="label">S2</figcaption>
+      </figure>
+      <figure class="thumb" data-src="MeXBaby/S3.png" tabindex="0">
+        <img src="MeXBaby/S3.png" alt="S3">
+        <figcaption class="label">S3</figcaption>
+      </figure>
+      <figure class="thumb" data-src="MeXBaby/S4.png" tabindex="0">
+        <img src="MeXBaby/S4.png" alt="S4">
+        <figcaption class="label">S4</figcaption>
+      </figure>
+      <figure class="thumb" data-src="MeXBaby/S5.png" tabindex="0">
+        <img src="MeXBaby/S5.png" alt="S5">
+        <figcaption class="label">S5</figcaption>
+      </figure>
+      <figure class="thumb" data-src="MeXBaby/S6.png" tabindex="0">
+        <img src="MeXBaby/S6.png" alt="S6">
+        <figcaption class="label">S6</figcaption>
+      </figure>
+      <figure class="thumb" data-src="MeXBaby/S7.png" tabindex="0">
+        <img src="MeXBaby/S7.png" alt="S7">
+        <figcaption class="label">S7</figcaption>
+      </figure>
+      <figure class="thumb" data-src="MeXBaby/S8.png" tabindex="0">
+        <img src="MeXBaby/S8.png" alt="S8">
+        <figcaption class="label">S8</figcaption>
+      </figure>
+      <figure class="thumb" data-src="MeXBaby/S9.png" tabindex="0">
+        <img src="MeXBaby/S9.png" alt="S9">
+        <figcaption class="label">S9</figcaption>
+      </figure>
+      <figure class="thumb" data-src="MeXBaby/S10.png" tabindex="0">
+        <img src="MeXBaby/S10.png" alt="S10">
+        <figcaption class="label">S10</figcaption>
+      </figure>
+      <figure class="thumb" data-src="MeXBaby/S11.png" tabindex="0">
+        <img src="MeXBaby/S11.png" alt="S11">
+        <figcaption class="label">S11</figcaption>
+      </figure>
+      <figure class="thumb" data-src="MeXBaby/S12.png" tabindex="0">
+        <img src="MeXBaby/S12.png" alt="S12">
+        <figcaption class="label">S12</figcaption>
+      </figure>
+      <figure class="thumb" data-src="MeXBaby/S13.png" tabindex="0">
+        <img src="MeXBaby/S13.png" alt="S13">
+        <figcaption class="label">S13</figcaption>
+      </figure>
+      <figure class="thumb" data-src="MeXBaby/S14.png" tabindex="0">
+        <img src="MeXBaby/S14.png" alt="S14">
+        <figcaption class="label">S14</figcaption>
+      </figure>
+      <figure class="thumb" data-src="MeXBaby/S15.png" tabindex="0">
+        <img src="MeXBaby/S15.png" alt="S15">
+        <figcaption class="label">S15</figcaption>
+      </figure>
+      <figure class="thumb" data-src="MeXBaby/S16.png" tabindex="0">
+        <img src="MeXBaby/S16.png" alt="S16">
+        <figcaption class="label">S16</figcaption>
+      </figure>
+      <figure class="thumb" data-src="MeXBaby/S17.png" tabindex="0">
+        <img src="MeXBaby/S17.png" alt="S17">
+        <figcaption class="label">S17</figcaption>
+      </figure>
+      <figure class="thumb" data-src="MeXBaby/S18.png" tabindex="0">
+        <img src="MeXBaby/S18.png" alt="S18">
+        <figcaption class="label">S18</figcaption>
+      </figure>
+      <figure class="thumb" data-src="MeXBaby/S19.png" tabindex="0">
+        <img src="MeXBaby/S19.png" alt="S19">
+        <figcaption class="label">S19</figcaption>
+      </figure>
+      <figure class="thumb" data-src="MeXBaby/S20.png" tabindex="0">
+        <img src="MeXBaby/S20.png" alt="S20">
+        <figcaption class="label">S20</figcaption>
+      </figure>
+      <figure class="thumb" data-src="MeXBaby/S21.png" tabindex="0">
+        <img src="MeXBaby/S21.png" alt="S21">
+        <figcaption class="label">S21</figcaption>
+      </figure>
+      <figure class="thumb" data-src="MeXBaby/S22.png" tabindex="0">
+        <img src="MeXBaby/S22.png" alt="S22">
+        <figcaption class="label">S22</figcaption>
+      </figure>
+
+    </section>
+
+    <div class="lightbox" id="lightbox" role="dialog" aria-hidden="true">
+      <div class="lightbox-content" id="lightboxContent"></div>
+      <button class="close-btn" id="closeBtn">Chiudi ✕</button>
+    </div>
+
+    <footer>
+      <small>Creato per uso privato</small>
+    </footer>
+  </main>
+
+  <script>
+    const PASSWORD = 'ILoveBaby';
+
+    const loginOverlay = document.getElementById('loginOverlay');
+    const loginBtn = document.getElementById('loginBtn');
+    const passwordInput = document.getElementById('passwordInput');
+
+    function grantAccess() {
+      loginOverlay.style.display = 'none';
+      loginOverlay.setAttribute('aria-hidden','true');
+    }
+
+    function denyAccess() {
+      alert('Password errata.');
+      passwordInput.value = '';
+    }
+
+    loginBtn.addEventListener('click', () => {
+      const val = passwordInput.value || '';
+      if (val === PASSWORD) {
+        grantAccess();
+        return;
+      }
+      denyAccess();
+    });
+
+    passwordInput.addEventListener('keydown', (e)=>{ if(e.key === 'Enter') loginBtn.click(); });
+
+    const gallery = document.getElementById('gallery');
+    const items = Array.from(gallery.querySelectorAll('.thumb'));
+
+    const lightbox = document.getElementById('lightbox');
+    const lightboxContent = document.getElementById('lightboxContent');
+    const closeBtn = document.getElementById('closeBtn');
+
+    function openLightbox(src){
+      lightboxContent.innerHTML = '';
+      const img = document.createElement('img'); img.src = src; img.alt = '';
+      lightboxContent.appendChild(img);
+      lightbox.classList.add('active');
+      lightbox.setAttribute('aria-hidden','false');
+    }
+
+    items.forEach(el=>{
+      el.addEventListener('click', ()=> openLightbox(el.dataset.src));
+      el.addEventListener('keydown', (e)=>{ if(e.key === 'Enter') openLightbox(el.dataset.src); });
+    });
+
+    closeBtn.addEventListener('click', ()=>{ lightbox.classList.remove('active'); lightbox.setAttribute('aria-hidden','true'); lightboxContent.innerHTML=''; });
+    lightbox.addEventListener('click', (e)=>{ if(e.target === lightbox) { closeBtn.click(); } });
+  </script>
+</body>
+</html>
